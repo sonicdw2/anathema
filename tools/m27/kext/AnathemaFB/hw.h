@@ -10,7 +10,7 @@
 
 #define FB_LOG(fmt, ...) IOLog("AnathemaFB: " fmt "\n", ##__VA_ARGS__)
 
-enum FBKind { kFBNone = 0, kFBBochs, kFBIntelHSW, kFBIntelGen9 };
+enum FBKind { kFBNone = 0, kFBBochs, kFBIntelHSW, kFBIntelGen9, kFBAMDCezanne };
 
 // a display mode: the timing the link runs at, plus the source size scanned out of memory. For a scaled mode
 // (src smaller than active) the pipe's panel fitter / scaler stretches the source to the native timing.
@@ -102,6 +102,15 @@ bool intelSetMode(FBHW *h, uint32_t idx);
 bool intelCursorImage(FBHW *h, const uint32_t *argb64x64);
 void intelCursorState(FBHW *h, int32_t x, int32_t y, bool visible);
 void intelStop(FBHW *h);
+
+// hw_amd.cpp (Cezanne / Vega / DCE 6.0)
+FBKind amdKind(uint16_t did);
+bool amdProbe(FBHW *h);            // reads what the firmware left running; false = leave it to IONDRV
+bool amdStart(FBHW *h);            // EDID, mode list (no cursor in v1)
+bool amdSetMode(FBHW *h, uint32_t idx);
+void amdStop(FBHW *h);
+bool amdCursorImage(FBHW *h, const uint32_t *argb64x64); // v1: unsupported
+void amdCursorState(FBHW *h, int32_t x, int32_t y, bool visible); // v1: no-op
 
 // shared helpers (AnathemaFB.cpp)
 bool fbMapBar(FBHW *h, uint32_t barReg, IOMemoryMap **map, volatile uint8_t **va, IOPhysicalAddress *pa, uint64_t *len);
