@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/anathema-banner.png" alt="Anathema: macOS 27.3, on a PC Apple never made" width="100%">
+  <img src=".github/assets/anathema-banner.png" alt="Anathema: macOS 27.3, on the ThinkPad T14s Gen 2" width="100%">
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 # Anathema
 
-Anathema is a research project targeting **macOS 27.3 (26C5056a) on x86_64 PCs**. Its own UEFI loader starts Apple's Intel kernel directly, without OpenCore. The build tools reuse 27.3's Intel code and recompile selected arm64e programs to x86_64 ahead of time.
+Anathema is a research project that runs **macOS 27.3 (26C5056a) on a ThinkPad T14s Gen 2** — a Cezanne Zen 3 laptop with a Ryzen 7 PRO 5850U and a Radeon Vega 8 iGPU, hardware Apple never shipped a Mac for. Its own Rust UEFI loader starts Apple's Intel kernel directly, without OpenCore. The build tools reuse 27.3's Intel code and recompile selected arm64e programs to x86_64 ahead of time.
 
 Project founder riftaway7-code continues to lead development under the [summythq organization](https://github.com/summythq/anathema).
 
@@ -41,9 +41,15 @@ Project founder riftaway7-code continues to lead development under the [summythq
 
 ## Where it stands
 
-[PROGRESS.md](PROGRESS.md#where-it-stands) tracks boot results by machine and image. ThinkPad T14s Gen 2 (Ryzen 7 5850U / Cezanne) is the only supported hardware. macOS 27.3 boots natively to the desktop with full multi-core support.
+The **ThinkPad T14s Gen 2** (Ryzen 7 PRO 5850U / Cezanne, Radeon Vega 8 iGPU) is the only supported machine. On it, macOS 27.3 boots natively to the desktop with full multi-core support:
 
-See [hardware reports](docs/hardware.md) for device details and the [tester guide](docs/install.md) for the difference between the loader, a QEMU disk and a USB installer.
+- ✅ Loader, login and desktop boot
+- ✅ USB and Ethernet
+- 🟡 Audio and sleep/wake
+- ❌ Metal GPU acceleration
+- ➖ Wi-Fi (no driver target yet)
+
+[PROGRESS.md](PROGRESS.md#where-it-stands) tracks the full device matrix by machine and image. See [hardware reports](docs/hardware.md) for device details and the [tester guide](docs/install.md) for the difference between the loader, a QEMU disk and a USB installer.
 
 ## How it works
 
