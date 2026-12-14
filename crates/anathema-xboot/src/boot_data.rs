@@ -98,7 +98,7 @@ pub fn write_runtime_stub(buf: &mut [u8], rt_va: u64) {
     buf[..t.len()].copy_from_slice(&t);
 }
 
-/// Kernel addresses the slot-`0x1e8` stub calls (`tools/amfi_entitlement.c`), one set per kernel build.
+/// Kernel addresses the slot-`0x1e8` stub calls (`tools/devtools/amfi_entitlement.c`), one set per kernel build.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct AmfiSyms {
     /// `_kalloc_data_external`, also the base the other addresses are encoded against
@@ -117,7 +117,7 @@ pub struct AmfiSyms {
 /// AMFI vtable slot `0x1e8` (`IOUserClient::copyClientEntitlement` / `IOTaskGet*Entitlement`).
 /// Reads the process's unverified XML entitlement blob (`cs_blob + 0xc0`) via `_ubc_cs_blob_get`
 /// and looks up `key` via `_OSUnserializeXML` + `OSDictionary::getObject`.
-/// Source: `tools/amfi_entitlement.c` (compiled freestanding `-Os -mno-red-zone`, 0 relocations), built with the
+/// Source: `tools/devtools/amfi_entitlement.c` (compiled freestanding `-Os -mno-red-zone`, 0 relocations), built with the
 /// 27.2 (26B131) addresses; `write_amfi_standin` re-encodes them per kernel (`amfi_copy_entitlement_addrs`).
 /// proc +0x5d8/+0x5e0 (text vnode/offset) and cs_blob +0xc0 are the same in 27.2 and 27.3.
 const AMFI_COPY_ENTITLEMENT_SLOT: usize = 0x1e8 / 8;

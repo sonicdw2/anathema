@@ -9,9 +9,13 @@ The Rust build reads `tools/kc-roots.txt`, so these stay at the top of `tools/`.
 - `mkkc.sh` — Wrapper around `kcbuild.py` using `kc-roots.txt`.
 - `kc-roots.txt` — Root kext bundle IDs included in `xkc.bin`.
 - `kc_parity.sh` — Verifies that `anathema-kc` and `kcbuild.py` produce identical `xkc.bin` output.
-- `callgraph.py` — Lists kernel functions reachable from early boot roots, for loader checkpoints.
 - [`boot_compare.py`](../docs/boot-report.md#compare-saved-boots-offline) — Compares two saved xboot logs and checks an optional warm-reset report offline.
 - `mountpayload.sh` / `payload.plist` — Guest-side script and launchd plist that mount the payload partition.
+
+## `devtools/`: standalone dev utilities
+- `callgraph.py` — Lists kernel functions reachable from early boot roots, for loader checkpoints.
+- `amfi_entitlement.c` — Freestanding source for the inlined AMFI entitlement copy constant (see `crates/anathema-xboot/src/boot_data.rs`).
+- `gen_apfs_unicode.py` — Regenerates `crates/anathema-media/src/apfs_unicode.rs` from Unicode 10 data.
 
 ## `xcp/`: loader stubs
 - `mkxcp.sh` / `xcplink.py` — Builds and links the flat x86_64 C stubs (`commpage_stub.c`, `commpage_enter.c`, `loadkexts.c`) into `xcp*.bin` for `anathema-xboot`.
