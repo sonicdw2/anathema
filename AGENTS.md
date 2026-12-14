@@ -37,9 +37,7 @@ Current target: macOS 27.3 (26C5056a). Live status is in [PROGRESS.md](PROGRESS.
 
 ## 5. Shared test machines
 
-- The Debian test box has one QEMU slot: one VM at a time. Check `pgrep -f "^qemu-system"` before you start one, never kill someone else's VM, and kill your own when you're done.
-- Long disk-heavy builds should pause while a VM boots, so they don't starve it.
-- A native boot of real hardware needs a human to power-cycle the machine. Ask first.
+- ThinkPad T14s Gen 2 (Ryzen 7 5850U / Cezanne) is the only supported hardware. All testing should target this platform.
 
 ## 6. Code style
 

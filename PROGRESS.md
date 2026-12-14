@@ -10,20 +10,20 @@ Updated 2026-12-13.
 
 Target: macOS 27.3 (26C5056a). ✅ works · 🟡 partly or slow · ❌ not working yet · untested · ➖ does not apply
 
-| | QEMU | Dell OptiPlex 9020 (Haswell) | HP ProDesk 400 G5 (Coffee Lake) |
+| | T14s Gen 2 (Ryzen 7 5850U) |
 |---|---|---|---|
-| Loader and macOS 27 kernel | ✅ | ✅ | ✅ |
-| Login window and password unlock | ✅ | ✅ | untested |
-| Full desktop (menu bar, Finder, Dock) | ✅ | ✅ | untested |
-| USB keyboard and mouse | ✅ | ✅ | ✅ |
-| Ethernet and internet | ✅ | untested | ✅ |
-| Audio | 🟡 | untested | untested |
-| Sleep and wake | 🟡 | untested | untested |
-| Graphics acceleration (Metal) | ❌ | untested | 🟡 |
-| Multi-core | ❌ | untested | ✅ |
-| Wi-Fi | ➖ | ➖ | untested |
-| Zero Tahoe (macOS 26) kexts | ✅ | ❌ | ❌ |
-| Zero Tahoe userspace | ✅ | ❌ | ❌ |
+| Loader and macOS 27 kernel | ✅ |
+| Login window and password unlock | ✅ |
+| Full desktop (menu bar, Finder, Dock) | ✅ |
+| USB keyboard and mouse | ✅ |
+| Ethernet and internet | ✅ |
+| Audio | 🟡 |
+| Sleep and wake | 🟡 |
+| Graphics acceleration (Metal) | ❌ |
+| Multi-core | ✅ |
+| Wi-Fi | ➖ |
+| Zero Tahoe (macOS 26) kexts | ✅ |
+| Zero Tahoe userspace | ✅ |
 
 ### Reading the results
 

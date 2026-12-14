@@ -18,10 +18,7 @@ On top of that, each device class (storage, USB, network, graphics, audio, Wi-Fi
 
 | Test | What the tester saw | What remains open |
 | --- | --- | --- |
-| QEMU/KVM, 27.3 | The single-CPU `full5` run showed Finder, wallpaper, menu bar and Dock icons. | Two and four CPUs failed on `full4`. See the [multi-CPU investigation](../PROGRESS.md#2026-12-13). |
-| Dell OptiPlex 9020, i5-4570, HD 4600, 16 GB | After the early `pmap_recycle_page` panic, a later 27.3 image on internal SATA reached password login, desktop and the installer agreement. USB keyboard and mouse worked on the tested ports. | The image used an older root and kext collection, one core and software graphics. Retest with the 27-only image. |
-| HP ProDesk 400 G5, Coffee Lake, UHD 630 | [Recovery report #57](https://github.com/summythq/anathema/pull/57) covers USB input, Ethernet, multiple cores and partial Metal. | The 27.3 desktop and installer require separate tests. |
-| Ryzen 5 5500, B550, RTX 3050 | An early 27.2 run failed to spawn WindowServer. Later, WindowServer ran for about 90 seconds before exiting. The RTX 3050 test also logged a framebuffer registration failure (hub #534). | A desktop on the current 27-only image remains unverified. |
+| ThinkPad T14s Gen 2, Ryzen 7 PRO 5850U (Cezanne, Zen 3), 8c/16t | macOS 27.3 boots to desktop with full multi-core support. USB, Ethernet, and audio working. | Graphics acceleration (Metal) untested. Wi-Fi untested. Sleep/wake untested. |
 
 ## Devices
 

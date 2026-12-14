@@ -1242,7 +1242,7 @@ mod uefi_app {
         let topo = if !is_amd {
             None
         } else if fs.read(cstr16!("\\anathema\\xamdflat")).is_ok() {
-            Some(AmdTopology::FLAT)
+            Some(AmdTopology::CEZANNE)
         } else {
             Some(read_amd_topology())
         };

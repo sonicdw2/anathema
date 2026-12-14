@@ -235,6 +235,7 @@ pub struct AmdTopology {
 impl AmdTopology {
     /// one core, one thread: every logical processor looks like its own package (\\anathema\\xamdflat)
     pub const FLAT: AmdTopology = AmdTopology { cores: 1, threads: 1, llc_threads: 1 };
+    pub const CEZANNE: AmdTopology = AmdTopology { cores: 8, threads: 16, llc_threads: 8 };
 }
 
 /// Makes the counts consistent, so that none of the kernel's divisions can give zero.

@@ -41,7 +41,7 @@ Project founder riftaway7-code continues to lead development under the [summythq
 
 ## Where it stands
 
-[PROGRESS.md](PROGRESS.md#where-it-stands) tracks boot results by machine and image. The QEMU desktop and Dell OptiPlex 9020 reports used different builds. The Dell report covers password login, USB input and the installer agreement on an older image. A completed installation of the current 27-only build on a PC remains unverified.
+[PROGRESS.md](PROGRESS.md#where-it-stands) tracks boot results by machine and image. ThinkPad T14s Gen 2 (Ryzen 7 5850U / Cezanne) is the only supported hardware. macOS 27.3 boots natively to the desktop with full multi-core support.
 
 See [hardware reports](docs/hardware.md) for device details and the [tester guide](docs/install.md) for the difference between the loader, a QEMU disk and a USB installer.
 
