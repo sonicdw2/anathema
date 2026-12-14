@@ -60,6 +60,6 @@ These snapshots were reviewed against `main` at `bbdcec0` on December 13, 2026. 
 | `tools/m27/kext/` | Our own kext sources, third-party driver patches and a collection wrapper. |
 | `tools/m27/fixes/` | Patch scripts the pipeline calls to adapt individual binaries. |
 | `tools/m27/*.py` | Mach-O, dyld cache and kernel helpers (`machox.py`, `kmap.py`, `kwin.py`, `dscaddr.py`, `cacheport.py`, and others). |
-| `tools/callgraph.py` | Lists kernel functions reachable from early boot roots, for loader checkpoints. |
+| `tools/devtools/` | Standalone dev utilities: `callgraph.py` (loader checkpoints), `amfi_entitlement.c` (inlined AMFI copy), `gen_apfs_unicode.py` (regenerates `apfs_unicode.rs`). |
 
 Do not commit Apple binaries or keys. The build tools fetch what they need.

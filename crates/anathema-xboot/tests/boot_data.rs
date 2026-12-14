@@ -262,7 +262,7 @@ fn stub_addr(page: &[u8], base: u64, at: usize) -> u64 {
 
 #[test]
 fn amfi_entitlement_stub_is_reencoded_for_the_kernel() {
-    // the addresses the code constant was compiled with (tools/amfi_entitlement.c, macOS 27.2 26B131)
+    // the addresses the code constant was compiled with (tools/devtools/amfi_entitlement.c, macOS 27.2 26B131)
     const BUILT_WITH: AmfiSyms = AmfiSyms {
         kalloc_data: 0xffffff8000284860,
         kfree_data: 0xffffff8000285070,
