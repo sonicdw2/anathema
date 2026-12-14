@@ -31,9 +31,9 @@ Anathema is a research project that runs **macOS 27.3 (26C5056a) on a ThinkPad T
 Project founder riftaway7-code continues to lead development under the [summythq organization](https://github.com/summythq/anathema).
 
 <p align="center">
-  <img src=".github/assets/desktop-27-3.png" alt="A macOS 27.3 desktop with a Dock and a TextEdit window, running on Anathema in QEMU" width="760">
+  <img src=".github/assets/desktop-27-3.png" alt="Anathema custom screen artwork" width="760">
   <br>
-  <sub>QEMU desktop captured on December 6, 2026. The alert refers to the test disk.</sub>
+  <sub>Anathema native desktop wallpaper on ThinkPad T14s Gen 2.</sub>
 </p>
 
 > [!WARNING]
