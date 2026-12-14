@@ -106,6 +106,8 @@ IOService *AnathemaFB::probe(IOService *provider, SInt32 *score)
 		ok = bochsProbe(&hw);
 	} else if (vendor == 0x8086 && (hw.kind = intelKind(hw.deviceID)) != kFBNone) {
 		ok = intelProbe(&hw);
+	} else if (vendor == 0x1022 && (hw.kind = amdKind(hw.deviceID)) != kFBNone) {
+		ok = amdProbe(&hw);
 	}
 	if (!ok) {
 		FB_LOG("%04x:%04x left to IONDRV", vendor, hw.deviceID);
@@ -116,7 +118,9 @@ IOService *AnathemaFB::probe(IOService *provider, SInt32 *score)
 
 bool AnathemaFB::start(IOService *provider)
 {
-	bool ok = hw.kind == kFBBochs ? bochsStart(&hw) : intelStart(&hw);
+	bool ok = hw.kind == kFBBochs ? bochsStart(&hw) :
+	          hw.kind == kFBAMDCezanne ? amdStart(&hw) :
+	          intelStart(&hw);
 	if (!ok) return false;
 	if (!IOFramebuffer::start(provider)) {
 		FB_LOG("IOFramebuffer::start failed");
@@ -129,7 +133,9 @@ bool AnathemaFB::start(IOService *provider)
 
 void AnathemaFB::stop(IOService *provider)
 {
-	if (hw.kind != kFBBochs) intelStop(&hw);
+	if (hw.kind == kFBBochs) bochsStop(&hw);
+	else if (hw.kind == kFBAMDCezanne) amdStop(&hw);
+	else intelStop(&hw);
 	IOFramebuffer::stop(provider);
 }
 
@@ -226,7 +232,9 @@ IOReturn AnathemaFB::setDisplayMode(IODisplayModeID id, IOIndex depth)
 	if (!validMode(id) || depth != 0) return kIOReturnUnsupportedMode;
 	uint32_t idx = (uint32_t)id - 1;
 	if (idx == hw.curMode) return kIOReturnSuccess;
-	bool ok = hw.kind == kFBBochs ? bochsSetMode(&hw, idx) : intelSetMode(&hw, idx);
+	bool ok = hw.kind == kFBBochs ? bochsSetMode(&hw, idx) :
+	          hw.kind == kFBAMDCezanne ? amdSetMode(&hw, idx) :
+	          intelSetMode(&hw, idx);
 	FB_LOG("mode %u (%ux%u) %s", (unsigned)id, hw.modes[idx].srcW, hw.modes[idx].srcH, ok ? "set" : "failed");
 	return ok ? kIOReturnSuccess : kIOReturnError;
 }
@@ -323,7 +331,7 @@ IOReturn AnathemaFB::setCursorImage(void *cursorImage)
 				for (int x = FB_CURSOR_DIM - 1; x >= 0; x--)
 					tmp[y * FB_CURSOR_DIM + x] = (uint32_t)x < w ? tmp[y * w + x] : 0;
 			}
-		ok = intelCursorImage(&hw, tmp);
+		ok = hw.kind == kFBAMDCezanne ? amdCursorImage(&hw, tmp) : intelCursorImage(&hw, tmp);
 	}
 	IODelete(tmp, uint32_t, FB_CURSOR_DIM * FB_CURSOR_DIM);
 	return ok ? kIOReturnSuccess : kIOReturnUnsupported;
@@ -332,7 +340,8 @@ IOReturn AnathemaFB::setCursorImage(void *cursorImage)
 IOReturn AnathemaFB::setCursorState(SInt32 x, SInt32 y, bool visible)
 {
 	if (!hw.hwCursor) return kIOReturnUnsupported;
-	intelCursorState(&hw, x, y, visible);
+	if (hw.kind == kFBAMDCezanne) amdCursorState(&hw, x, y, visible);
+	else intelCursorState(&hw, x, y, visible);
 	return kIOReturnSuccess;
 }
 
